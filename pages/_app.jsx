@@ -28,19 +28,25 @@ import '../styles/css/global.css'
 /**
  * _app.jsx
  *
+ * Pages can opt out of the default <Layout> wrapper by defining
+ * a `getLayout` static (e.g. `Page.getLayout = page => page`).
+ *
  * @param {?} Component
  * @param {?} pageProps
  * @returns
  */
 export default function MyApp({ Component, pageProps }) {
+	const getLayout = Component.getLayout ?? (page => <Layout>{page}</Layout>)
 	return (
 		<>
 		<LazyMotion features={domAnimation}>
-			<Layout>
-				<Component {...pageProps} />
-				<SetGridGap />
-				<Analytics />
-			</Layout>
+			{getLayout(
+				<>
+					<Component {...pageProps} />
+					<SetGridGap />
+					<Analytics />
+				</>
+			)}
 		</LazyMotion>
 		</>
 	)
